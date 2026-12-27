@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>System Status — PulseWatch</title>
+    <link rel="icon" href="/static/favicon.svg?v=3" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico?v=3" sizes="any" />
+    <link rel="apple-touch-icon" href="/static/apple-touch-icon.png?v=3" />
+    <link rel="stylesheet" href="/static/styles.css?v=9" />
+  </head>
+  <body>
+    <div class="ambient-bg subtle" aria-hidden="true">
+      <div class="ambient-grid"></div>
+      <div class="orb orb-1"></div>
+      <div class="orb orb-2"></div>
+      <span class="ping-node pn-1"></span>
+      <span class="ping-node pn-4"></span>
+    </div>
+
+    <div class="status-page-wrap fade-up">
+      <header class="status-header">
+        <a href="/" class="brand-mark">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span>PulseWatch Status</span>
+        </a>
+        <div style="display: flex; gap: 10px; align-items: center;">
+          <a href="/app" class="btn btn-secondary btn-sm btn-pill">Dashboard</a>
+          <a href="/docs" class="btn btn-ghost btn-sm btn-pill">API</a>
+        </div>
+      </header>
+
+      <section id="status-banner" class="status-banner">
+        <span id="banner-orb" class="status-orb pending" aria-hidden="true"></span>
+        <div>
+          <h1 id="banner-title">Checking service health…</h1>
+          <p id="banner-sub">Fetching latest uptime metrics from PostgreSQL.</p>
+        </div>
+      </section>
+
+      <section class="status-kpi-strip" aria-label="Overall status summary">
+        <div class="status-mini-kpi">
+          <span>Services</span>
+          <strong id="st-total">—</strong>
+        </div>
+        <div class="status-mini-kpi">
+          <span>Operational</span>
+          <strong id="st-up" class="text-up">—</strong>
+        </div>
+        <div class="status-mini-kpi">
+          <span>Down</span>
+          <strong id="st-down" class="text-down">—</strong>
+        </div>
+        <div class="status-mini-kpi">
+          <span>Overall Uptime</span>
+          <strong id="st-uptime" class="text-up">—</strong>
+        </div>
+      </section>
+
+      <main class="panel">
+        <div class="toolbar">
+          <h2 style="margin: 0; font-size: 0.96rem;">Monitored Services</h2>
+          <span id="status-updated" class="muted" style="font-size: 0.8rem;">
+            <span class="live-dot-inline" aria-hidden="true"></span>Auto-updates every 30s
+          </span>
+        </div>
+        <div id="status-services" aria-live="polite">
+          <div class="empty-state">Loading services…</div>
+        </div>
+      </main>
+
+      <footer class="landing-footer" style="max-width: none; padding: 24px 0 0; margin-top: 28px;">
+        <span>Powered by <strong>PulseWatch</strong> &bull; Open-source uptime monitoring</span>
+        <span id="status-interval" class="mono" style="font-size: 0.78rem;"></span>
+      </footer>
+    </div>
+
+    <script src="/static/status.js?v=7" defer></script>
+  </body>
+</html>

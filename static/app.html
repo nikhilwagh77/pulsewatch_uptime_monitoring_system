@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard — PulseWatch</title>
+    <link rel="icon" href="/static/favicon.svg?v=3" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico?v=3" sizes="any" />
+    <link rel="apple-touch-icon" href="/static/apple-touch-icon.png?v=3" />
+    <link rel="stylesheet" href="/static/styles.css?v=9" />
+  </head>
+  <body>
+    <div class="ambient-bg subtle" aria-hidden="true">
+      <div class="ambient-grid"></div>
+      <div class="orb orb-1"></div>
+      <div class="orb orb-2"></div>
+      <span class="ping-node pn-1"></span>
+      <span class="ping-node pn-2"></span>
+      <span class="ping-node pn-4"></span>
+    </div>
+
+    <!-- Calm, Beginner-First Auth & Onboarding Screen -->
+    <section id="auth-screen" class="auth-screen" hidden>
+      <div class="auth-shell fade-up">
+        <div class="auth-brand-top">
+          <a href="/" class="brand-mark" style="font-size: 1.25rem;">
+            <span class="brand-dot" aria-hidden="true"></span>
+            <span>PulseWatch</span>
+          </a>
+        </div>
+
+        <div class="auth-card">
+          <h1 id="auth-heading">Welcome back!</h1>
+          <p id="auth-sub" class="auth-card-sub">
+            Sign in to view your monitors. Only you can edit or delete URLs you add.
+          </p>
+
+          <button id="google-auth-btn" class="btn btn-google" type="button">
+            <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/>
+              <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"/>
+              <path fill="#FBBC05" d="M5.27 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.98-3.09z"/>
+              <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/>
+            </svg>
+            <span id="google-auth-label">Continue with Google</span>
+          </button>
+
+          <div class="auth-divider">or continue with email</div>
+
+          <div class="auth-tabs" role="tablist" aria-label="Account access">
+            <button class="auth-tab active" data-auth-mode="login" type="button">Log in</button>
+            <button class="auth-tab" data-auth-mode="register" type="button">Create account</button>
+          </div>
+
+          <form id="auth-form" autocomplete="off" novalidate>
+            <div id="onboarding-url-box" class="onboarding-box" hidden>
+              <div class="onboarding-box-label">
+                <span>First website to monitor</span>
+                <span class="muted">Optional</span>
+              </div>
+              <div class="input-wrap">
+                <span class="input-icon" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                </span>
+                <input id="auth-first-url" class="input mono" type="url" autocomplete="off" placeholder="https://mywebsite.com" />
+              </div>
+              <span class="field-hint" style="display: block; margin-top: 6px;">We’ll start checking it right after your account is created.</span>
+            </div>
+
+            <div class="field">
+              <label for="auth-email">Your email</label>
+              <div class="input-wrap">
+                <span class="input-icon" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="22,6 12,13 2,6"/></svg>
+                </span>
+                <input id="auth-email" class="input" type="email" name="pw_login_email" autocomplete="off" data-lpignore="true" readonly placeholder="e.g. info@example.com" required />
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="auth-password">Password</label>
+              <div class="input-wrap">
+                <span class="input-icon" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                </span>
+                <input id="auth-password" class="input" type="password" name="pw_login_secret" autocomplete="new-password" data-lpignore="true" readonly minlength="8" placeholder="At least 8 characters" required />
+              </div>
+            </div>
+
+            <p id="auth-error" class="form-error" role="alert" hidden></p>
+
+            <button id="auth-submit" class="btn btn-primary btn-pill btn-lg btn-block btn-sheen" type="submit" style="margin-top: 6px;">
+              Log in with email
+            </button>
+          </form>
+
+          <p class="auth-switch-line">
+            <span id="auth-switch-text">Don't have an account yet?</span>
+            <button id="auth-switch-btn" class="auth-link-btn" type="button">Create one free</button>
+          </p>
+        </div>
+
+        <div class="auth-foot-links">
+          <a href="/">← Back to home</a>
+          <a href="/status">Public Status Page</a>
+          <a href="/docs">API Docs</a>
+        </div>
+      </div>
+    </section>
+
+    <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+
+    <!-- Main Authenticated Workspace -->
+    <div id="app-shell" class="app-shell" hidden>
+      <aside id="sidebar" class="sidebar" aria-label="Workspace navigation">
+        <div class="sidebar-brand">
+          <a href="/" class="brand-mark">
+            <span class="brand-dot" aria-hidden="true"></span>
+            <span>PulseWatch</span>
+          </a>
+        </div>
+
+        <nav class="sidebar-nav">
+          <button id="nav-monitors" class="nav-item active" type="button" data-view="monitors">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 12l2 2 4-4"/></svg>
+            <span>Monitoring</span>
+          </button>
+
+          <button id="nav-incidents" class="nav-item" type="button" data-view="incidents">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            <span>Incidents</span>
+            <span id="incident-badge" class="nav-badge" hidden>0</span>
+          </button>
+
+          <div class="sidebar-divider"></div>
+
+          <a class="nav-item" href="/status">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+            <span>Status Page</span>
+          </a>
+
+          <a class="nav-item" href="/docs" target="_blank" rel="noopener">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            <span>API Docs</span>
+          </a>
+
+          <a class="nav-item" href="/">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+            <span>Home &amp; FAQ</span>
+          </a>
+        </nav>
+
+        <div class="sidebar-foot">
+          <strong>Smart scheduling</strong>
+          <span id="sidebar-interval">Up: custom &bull; Down: 60s</span>
+        </div>
+
+        <div class="sidebar-user">
+          <span id="sidebar-user-email" class="sidebar-user-email">—</span>
+          <button id="logout-btn" class="btn btn-secondary btn-sm btn-block" type="button">
+            Sign out
+          </button>
+        </div>
+      </aside>
+
+      <div class="app-main">
+        <header class="app-topbar">
+          <div class="topbar-left">
+            <button id="mobile-menu-btn" class="icon-btn mobile-menu-btn" type="button" aria-label="Open menu">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+            </button>
+            <h1 id="topbar-title" class="topbar-title">Monitoring</h1>
+          </div>
+
+          <div class="topbar-actions">
+            <span id="db-status" class="status-pill pending">Checking DB</span>
+            <button id="refresh-btn" class="btn btn-secondary btn-pill" type="button" title="Refresh data">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+              <span>Refresh</span>
+            </button>
+            <button id="open-add-btn" class="btn btn-primary btn-pill btn-sheen" type="button">
+              + Add Monitor
+            </button>
+          </div>
+        </header>
+
+        <main class="app-content">
+          <!-- View 1: Monitors Overview -->
+          <section id="view-monitors">
+            <div class="summary-grid">
+              <article class="kpi-card">
+                <span class="kpi-label">Your Monitors</span>
+                <strong id="kpi-total" class="kpi-value">—</strong>
+                <span id="kpi-total-sub" class="kpi-sub">Loading…</span>
+              </article>
+              <article class="kpi-card">
+                <span class="kpi-label">Online (Up)</span>
+                <strong id="kpi-up" class="kpi-value text-up">—</strong>
+                <span class="kpi-sub">Responding normally</span>
+              </article>
+              <article class="kpi-card">
+                <span class="kpi-label">Offline (Down)</span>
+                <strong id="kpi-down" class="kpi-value text-down">—</strong>
+                <span class="kpi-sub">Retrying every 60s</span>
+              </article>
+              <article class="kpi-card">
+                <span class="kpi-label">Average Uptime</span>
+                <strong id="kpi-uptime" class="kpi-value">—</strong>
+                <span id="kpi-latency-sub" class="kpi-sub">Avg speed —</span>
+              </article>
+            </div>
+
+            <div class="panel">
+              <div class="toolbar">
+                <div class="search-wrap">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                  <input
+                    id="search-input"
+                    class="input search-input"
+                    type="search"
+                    placeholder="Search monitors… ( / )"
+                    aria-label="Search monitors"
+                  />
+                </div>
+
+                <div class="filter-pills" role="tablist" aria-label="Filter by status">
+                  <button class="filter-pill active" data-filter="all" type="button">All</button>
+                  <button class="filter-pill" data-filter="up" type="button">Up</button>
+                  <button class="filter-pill" data-filter="down" type="button">Down</button>
+                  <button class="filter-pill" data-filter="paused" type="button">Paused</button>
+                </div>
+              </div>
+
+              <div id="monitors-list" aria-live="polite">
+                <div class="empty-state">Loading monitors…</div>
+              </div>
+            </div>
+          </section>
+
+          <!-- View 2: Monitor Detail (Two-Column Layout) -->
+          <section id="view-detail" hidden>
+            <div class="detail-back">
+              <button id="back-to-list-btn" class="btn btn-secondary btn-sm btn-pill" type="button">
+                ← Monitoring
+              </button>
+            </div>
+
+            <div class="detail-hero">
+              <div class="detail-identity">
+                <span id="detail-orb" class="status-orb pending" aria-hidden="true"></span>
+                <div style="min-width: 0;">
+                  <h2 id="detail-name">—</h2>
+                  <a id="detail-url" class="monitor-url" href="#" target="_blank" rel="noopener noreferrer">—</a>
+                  <div class="detail-tags">
+                    <span class="mini-tag">HTTP/S Monitor</span>
+                    <span id="detail-interval-tag" class="mini-tag">Every 5m</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="detail-actions">
+                <button id="detail-check-btn" class="btn btn-primary btn-sm btn-pill btn-sheen" type="button">Check Now</button>
+                <button id="detail-test-alert-btn" class="btn btn-secondary btn-sm btn-pill" type="button">Test Notification</button>
+                <button id="detail-toggle-btn" class="btn btn-secondary btn-sm btn-pill" type="button">Pause</button>
+                <button id="detail-edit-btn" class="btn btn-secondary btn-sm btn-pill" type="button">Edit</button>
+                <button id="detail-delete-btn" class="btn btn-danger btn-sm btn-pill" type="button">Delete</button>
+              </div>
+            </div>
+
+            <div class="detail-layout">
+              <div class="detail-main-col">
+                <div class="detail-top-cards">
+                  <article class="kpi-card">
+                    <span class="kpi-label">Current status</span>
+                    <strong id="detail-status" class="kpi-value" style="font-size: 1.35rem;">—</strong>
+                    <span id="detail-status-sub" class="kpi-sub">—</span>
+                  </article>
+                  <article class="kpi-card">
+                    <span class="kpi-label">Last check</span>
+                    <strong id="detail-last-checked" class="kpi-value" style="font-size: 1.2rem;">—</strong>
+                    <span id="detail-schedule-sub" class="kpi-sub">—</span>
+                  </article>
+                  <article class="kpi-card">
+                    <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
+                      <span class="kpi-label">Recent checks</span>
+                      <span id="detail-spark-pct" class="mono text-up" style="font-size: 0.82rem; font-weight: 700;">—</span>
+                    </div>
+                    <div id="detail-spark-wrap"></div>
+                    <span id="detail-spark-sub" class="kpi-sub" style="margin-top: 6px;">Hover bars to inspect each check</span>
+                  </article>
+                </div>
+
+                <div class="detail-stats-row">
+                  <h3>Uptime stats</h3>
+                  <div class="stats-inner-grid">
+                    <div class="stat-mini">
+                      <span class="stat-mini-label">Availability</span>
+                      <span id="detail-uptime" class="stat-mini-val text-up">—</span>
+                      <span class="stat-mini-sub">Overall recorded</span>
+                    </div>
+                    <div class="stat-mini">
+                      <span class="stat-mini-label">Avg response</span>
+                      <span id="detail-latency" class="stat-mini-val">—</span>
+                      <span class="stat-mini-sub">Milliseconds (ms)</span>
+                    </div>
+                    <div class="stat-mini">
+                      <span class="stat-mini-label">Total checks</span>
+                      <span id="detail-checks-total" class="stat-mini-val">—</span>
+                      <span id="detail-checks-sub" class="stat-mini-sub">—</span>
+                    </div>
+                    <div class="stat-mini">
+                      <span class="stat-mini-label">Failures</span>
+                      <span id="detail-checks-down" class="stat-mini-val">—</span>
+                      <span class="stat-mini-sub">Timeouts &amp; errors</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="chart-card">
+                  <div class="chart-head">
+                    <h3>Response time (last 50 checks)</h3>
+                    <span id="chart-tooltip" class="chart-tooltip">Hover a dot to inspect latency</span>
+                  </div>
+                  <div id="latency-chart-wrap"></div>
+                </div>
+
+                <div class="panel">
+                  <div class="toolbar">
+                    <h3 style="margin: 0; font-size: 0.95rem;">Check log</h3>
+                    <div class="filter-pills">
+                      <button class="filter-pill active" data-log-filter="all" type="button">All</button>
+                      <button class="filter-pill" data-log-filter="down" type="button">Failures only</button>
+                    </div>
+                  </div>
+                  <div class="table-wrap">
+                    <table class="data-table">
+                      <thead>
+                        <tr>
+                          <th>Status</th>
+                          <th>HTTP</th>
+                          <th>Latency</th>
+                          <th>Checked At</th>
+                          <th>Error</th>
+                        </tr>
+                      </thead>
+                      <tbody id="detail-tbody"></tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+
+              <aside class="detail-side-col" aria-label="Monitor settings summary">
+                <div class="side-card">
+                  <h3>Monitor schedule</h3>
+                  <div class="side-card-row">
+                    <span class="side-card-label">State</span>
+                    <span id="detail-active" class="side-card-val">—</span>
+                  </div>
+                  <div class="side-card-row">
+                    <span class="side-card-label">When website is Up</span>
+                    <span id="detail-up-every" class="side-card-val mono">—</span>
+                  </div>
+                  <div class="side-card-row">
+                    <span class="side-card-label">When website is Down</span>
+                    <span id="detail-down-every" class="side-card-val mono">Every 60s</span>
+                  </div>
+                  <div class="side-card-row">
+                    <span class="side-card-label">Created</span>
+                    <span id="detail-created" class="side-card-val">—</span>
+                  </div>
+                </div>
+
+                <div class="side-card">
+                  <h3>To be notified</h3>
+                  <div id="detail-alerts-bar" class="alert-meta-list"></div>
+                  <button id="side-edit-alerts-btn" class="btn btn-secondary btn-sm btn-block" type="button" style="margin-top: 12px;">
+                    Configure alerts
+                  </button>
+                </div>
+              </aside>
+            </div>
+          </section>
+
+          <!-- View 3: Incidents -->
+          <section id="view-incidents" hidden>
+            <div class="panel">
+              <div class="toolbar">
+                <div>
+                  <h2 style="margin: 0; font-size: 1rem;">Recent incidents &amp; outages</h2>
+                  <p class="muted" style="margin: 2px 0 0; font-size: 0.83rem;">Every failed or timed-out check across your own monitors.</p>
+                </div>
+                <button id="refresh-incidents-btn" class="btn btn-secondary btn-sm" type="button">Refresh</button>
+              </div>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Monitor</th>
+                      <th>HTTP</th>
+                      <th>Latency</th>
+                      <th>Error</th>
+                      <th>Time</th>
+                    </tr>
+                  </thead>
+                  <tbody id="incidents-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <!-- Add Monitor Modal -->
+    <dialog id="add-dialog" class="dialog">
+      <form id="add-form" class="dialog-card" novalidate>
+        <div class="dialog-header">
+          <h3>Add Monitor</h3>
+          <button id="close-add-btn" class="icon-btn" type="button" aria-label="Close">×</button>
+        </div>
+
+        <div class="field">
+          <label for="add-name">Friendly Name</label>
+          <input id="add-name" class="input" type="text" maxlength="100" placeholder="e.g. My Portfolio Website" required />
+        </div>
+
+        <div class="field">
+          <label for="add-url">Website or API URL</label>
+          <input id="add-url" class="input mono" type="url" placeholder="https://example.com" required />
+        </div>
+
+        <div class="field">
+          <label for="add-interval">Check Schedule (when Up)</label>
+          <select id="add-interval" class="input">
+            <option value="60">Every 1 minute</option>
+            <option value="300" selected>Every 5 minutes</option>
+            <option value="600">Every 10 minutes</option>
+            <option value="1800">Every 30 minutes</option>
+            <option value="3600">Every 1 hour</option>
+            <option value="21600">Every 6 hours</option>
+          </select>
+          <span class="field-hint">If it goes down, PulseWatch checks every 60s until it recovers.</span>
+        </div>
+
+        <div class="field-row-2">
+          <div class="field">
+            <label for="add-email" class="label-with-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M22 6v12a2 2 0 0 1-2 2h-2V9.5l-6 4.5-6-4.5V20H4a2 2 0 0 1-2-2V6c0-1.6 1.82-2.51 3.1-1.55L12 9.6l6.9-5.15C20.18 3.49 22 4.4 22 6z"/><path fill="#34A853" d="M20 20h-2V9.5l4-3V18a2 2 0 0 1-2 2z"/><path fill="#FBBC05" d="M6 20H4a2 2 0 0 1-2-2V6.5l4 3V20z"/><path fill="#EA4335" d="M12 14L2 6.5V6c0-1.6 1.82-2.51 3.1-1.55L12 9.6l6.9-5.15C20.18 3.49 22 4.4 22 6v.5L12 14z"/></svg>
+              <span>Alert Email <span class="muted">(optional)</span></span>
+            </label>
+            <input id="add-email" class="input" type="email" maxlength="255" placeholder="you@example.com" />
+          </div>
+          <div class="field">
+            <label for="add-telegram" class="label-with-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#26A5E4" d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0h-.056zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+              <span>Telegram Chat ID <span class="muted">(optional)</span></span>
+            </label>
+            <input id="add-telegram" class="input mono" type="text" maxlength="64" placeholder="123456789" />
+          </div>
+        </div>
+        <p id="add-alert-hint" class="field-hint" style="margin: -6px 0 12px;"></p>
+
+        <p id="add-error" class="form-error" role="alert" hidden></p>
+
+        <div class="dialog-actions">
+          <button id="cancel-add-btn" class="btn btn-secondary" type="button">Cancel</button>
+          <button id="submit-add-btn" class="btn btn-primary" type="submit">Create Monitor</button>
+        </div>
+      </form>
+    </dialog>
+
+    <!-- Edit Monitor Modal -->
+    <dialog id="edit-dialog" class="dialog">
+      <form id="edit-form" class="dialog-card" novalidate>
+        <div class="dialog-header">
+          <h3>Edit Monitor</h3>
+          <button id="close-edit-btn" class="icon-btn" type="button" aria-label="Close">×</button>
+        </div>
+
+        <div class="field">
+          <label for="edit-name">Friendly Name</label>
+          <input id="edit-name" class="input" type="text" maxlength="100" required />
+        </div>
+
+        <div class="field">
+          <label for="edit-interval">Check Schedule (when Up)</label>
+          <select id="edit-interval" class="input">
+            <option value="60">Every 1 minute</option>
+            <option value="300">Every 5 minutes</option>
+            <option value="600">Every 10 minutes</option>
+            <option value="1800">Every 30 minutes</option>
+            <option value="3600">Every 1 hour</option>
+            <option value="21600">Every 6 hours</option>
+          </select>
+          <span class="field-hint">Skips frequent checks while healthy; retries every 60s when down.</span>
+        </div>
+
+        <div class="field-row-2">
+          <div class="field">
+            <label for="edit-email" class="label-with-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M22 6v12a2 2 0 0 1-2 2h-2V9.5l-6 4.5-6-4.5V20H4a2 2 0 0 1-2-2V6c0-1.6 1.82-2.51 3.1-1.55L12 9.6l6.9-5.15C20.18 3.49 22 4.4 22 6z"/><path fill="#34A853" d="M20 20h-2V9.5l4-3V18a2 2 0 0 1-2 2z"/><path fill="#FBBC05" d="M6 20H4a2 2 0 0 1-2-2V6.5l4 3V20z"/><path fill="#EA4335" d="M12 14L2 6.5V6c0-1.6 1.82-2.51 3.1-1.55L12 9.6l6.9-5.15C20.18 3.49 22 4.4 22 6v.5L12 14z"/></svg>
+              <span>Alert Email <span class="muted">(optional)</span></span>
+            </label>
+            <input id="edit-email" class="input" type="email" maxlength="255" placeholder="Leave blank to turn off" />
+          </div>
+          <div class="field">
+            <label for="edit-telegram" class="label-with-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#26A5E4" d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0h-.056zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+              <span>Telegram Chat ID <span class="muted">(optional)</span></span>
+            </label>
+            <input id="edit-telegram" class="input mono" type="text" maxlength="64" placeholder="Leave blank to turn off" />
+          </div>
+        </div>
+
+        <label class="checkbox-row">
+          <input id="edit-active" type="checkbox" />
+          <span>Active (include in automatic scheduled checks)</span>
+        </label>
+
+        <p id="edit-error" class="form-error" role="alert" hidden></p>
+
+        <div class="dialog-actions">
+          <button id="cancel-edit-btn" class="btn btn-secondary" type="button">Cancel</button>
+          <button id="submit-edit-btn" class="btn btn-primary" type="submit">Save Changes</button>
+        </div>
+      </form>
+    </dialog>
+
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+    <script src="/static/app.js?v=7" defer></script>
+  </body>
+</html>
